@@ -63,8 +63,8 @@ You will need to place the client's public keys in this directory.
 curve-keygen --mode=client
 ```
 
-```
-bash
+```bash
+
 cd ~/.curve
 
 ls -lrt
