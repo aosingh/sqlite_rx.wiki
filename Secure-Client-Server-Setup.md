@@ -8,7 +8,7 @@ Implementation idea is borrowed from https://github.com/danielrobbins/ibm-dw-zer
 
 Curve Key Generation uses an OpenSSH like directory: `~/.curve`
 
-We need public keys for both server and clients. We differentiate this by running the `curve-keygen` script in either client or server mode.
+We need public keys for both servers and clients. We differentiate this by running the `curve-keygen` script in either client or server mode.
 
 ## Key ID naming
 
