@@ -2,13 +2,13 @@
 
 CurveZMQ is a protocol for secure messaging across the Internet that closely follows the CurveCP security handshake.
 
-`curve-keygen` is a script (packaged with sqlite_rx) which is modeled after `ssh-keygen` to generate public and private keys.
+`curve-keygen` is a script (packaged with sqlite_rx) that is modeled after `ssh-keygen` to generate public and private keys.
 
 Implementation idea is borrowed from https://github.com/danielrobbins/ibm-dw-zeromq-2/blob/master/curve-keygen
 
 Curve Key Generation uses an OpenSSH like directory: `~/.curve`
 
-We need public keys for both servers and clients. We differentiate this by running the `curve-keygen` script in either client or server mode.
+We need public keys for both the server and clients.
 
 ## Key ID naming
 
@@ -75,7 +75,7 @@ ls -lrt
 
 # CurveZMQ Encryption
 
-First, start the server with the correct server key id. Please make sure the private and public keys are locally accessible to the server script in the `~/.curve` directory.
+Start the server with the correct server key id. Make sure the private and public keys are locally accessible to the server script in the `~/.curve` directory.
 
 ## Server Startup
 
@@ -90,10 +90,9 @@ def main():
                           use_encryption=True,
                           server_curve_id=server_key_id,
                           database=":memory:")
-    try:
-       server.start()
-    except KeyBoardInterrupt:
-       server.stop()
+    server.start()
+    server.join()
+
 
 
 if __name__ == "__main__":
